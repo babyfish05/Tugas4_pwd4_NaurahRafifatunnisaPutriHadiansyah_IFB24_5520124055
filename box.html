@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>scroll</title>
+</head>
+    <style>
+  body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0 20px;
+  }
+
+  header {
+    background: #4CAF50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 24px;
+  }
+
+  section {
+    height: 2200px; /* Biar bisa scroll panjang */
+    padding-top: 20px;
+  }
+
+  /* Tombol ke atas */
+  #toTopBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    padding: 15px;
+    font-size: 22px;
+    cursor: pointer;
+    opacity: 0;                 /* awalnya tidak kelihatan */
+    visibility: hidden;         /* disembunyikan tapi tidak hilang dari layout */
+    transition: opacity 0.8s ease, visibility 0.8s ease, transform 0.3s ease;
+    /* smooth transisi opacity */
+  }
+
+  /* Saat tombol aktif muncul */
+  #toTopBtn.show {
+    opacity: 0.7;               /* muncul perlahan */
+    visibility: visible;
+  }
+
+  #toTopBtn:hover {
+    opacity: 1;                 /* saat hover jadi penuh */
+    transform: scale(1.1);      /* sedikit membesar */
+  }
+
+    </style>
+<body>
+    <header>
+  🌿 Halaman Scroll ke Atas 🌿
+</header>
+
+<section>
+  <p>Scroll ke bawah lebih dari 500px untuk melihat tombol muncul sedikit demi sedikit di kanan bawah.</p>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vulputate dui vel nunc finibus...</p>
+  <p>pokonya scroll aja yaa hehe...</p>
+</section>
+
+<!-- Tombol ke atas -->
+<button id="toTopBtn" title="Kembali ke atas">⬆</button>
+
+<script>
+  const toTopBtn = document.getElementById("toTopBtn");
+
+  // Saat halaman discroll
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 500) {
+      toTopBtn.classList.add("show");
+    } else {
+      toTopBtn.classList.remove("show");
+    }
+  });
+
+  // Saat tombol diklik
+  toTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+    </script>
+</body>
+</html>
